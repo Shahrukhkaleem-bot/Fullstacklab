@@ -1,0 +1,167 @@
+### Student Management System API (in-memory)
+### Start the server first: npm start
+### Then click "Send Request" above each block (VS Code "REST Client" extension),
+### or copy the same requests into Postman / Thunder Client.
+
+@base = http://localhost:3000
+
+### API info and endpoint list
+GET {{base}}/
+
+############################## STUDENTS ##############################
+
+### List students (filters: search, className, semester)
+GET {{base}}/api/students?className=BSCS-V-B
+
+### Get one student
+GET {{base}}/api/students/1
+
+### Create student
+POST {{base}}/api/students
+Content-Type: application/json
+
+{
+  "rollNo": "241900",
+  "name": "Hamza Tariq",
+  "email": "hamza@au.edu.pk",
+  "phone": "0333-9988776",
+  "className": "BSCS-V-B",
+  "semester": 5
+}
+
+### Update student (send only the fields to change)
+PUT {{base}}/api/students/1
+Content-Type: application/json
+
+{
+  "phone": "0300-0000000"
+}
+
+### Delete student (also deletes their attendance and marks)
+DELETE {{base}}/api/students/3
+
+### A student's attendance with percentage
+GET {{base}}/api/students/1/attendance
+
+### A student's marks with overall grade
+GET {{base}}/api/students/1/marks
+
+############################## TEACHERS ##############################
+
+### List teachers (filters: search, department)
+GET {{base}}/api/teachers
+
+### Get one teacher
+GET {{base}}/api/teachers/1
+
+### Create teacher
+POST {{base}}/api/teachers
+Content-Type: application/json
+
+{
+  "name": "Ms Kanwal Ejaz",
+  "email": "kanwal@au.edu.pk",
+  "department": "Computer Science",
+  "subject": "Artificial Intelligence"
+}
+
+### Update teacher
+PUT {{base}}/api/teachers/1
+Content-Type: application/json
+
+{
+  "subject": "Full Stack Web Development Lab"
+}
+
+### Delete teacher
+DELETE {{base}}/api/teachers/3
+
+############################# ATTENDANCE #############################
+
+### List attendance (filters: studentId, teacherId, date, course, status)
+GET {{base}}/api/attendance?date=2026-10-20
+
+### Get one record
+GET {{base}}/api/attendance/1
+
+### Mark attendance (status: present | absent | late | leave)
+POST {{base}}/api/attendance
+Content-Type: application/json
+
+{
+  "studentId": 2,
+  "teacherId": 2,
+  "course": "Design and Analysis of Algorithms",
+  "date": "2026-10-21",
+  "status": "present"
+}
+
+### Update attendance
+PUT {{base}}/api/attendance/2
+Content-Type: application/json
+
+{
+  "status": "leave"
+}
+
+### Delete attendance record
+DELETE {{base}}/api/attendance/3
+
+############################### MARKS ################################
+
+### List marks (filters: studentId, teacherId, course, assessment)
+GET {{base}}/api/marks?studentId=1
+
+### Get one record (includes percentage and grade)
+GET {{base}}/api/marks/1
+
+### Add marks (assessment: quiz | assignment | lab | project | mid | final)
+POST {{base}}/api/marks
+Content-Type: application/json
+
+{
+  "studentId": 1,
+  "teacherId": 3,
+  "course": "Operating Systems",
+  "assessment": "assignment",
+  "obtained": 18,
+  "total": 20
+}
+
+### Update marks
+PUT {{base}}/api/marks/1
+Content-Type: application/json
+
+{
+  "obtained": 10
+}
+
+### Delete marks record
+DELETE {{base}}/api/marks/2
+
+########################### ERROR EXAMPLES ###########################
+
+### 400: validation errors
+POST {{base}}/api/students
+Content-Type: application/json
+
+{
+  "name": "A",
+  "email": "not-an-email",
+  "semester": 12
+}
+
+### 409: duplicate roll number
+POST {{base}}/api/students
+Content-Type: application/json
+
+{
+  "rollNo": "241828",
+  "name": "Someone Else",
+  "email": "someone@au.edu.pk",
+  "className": "BSCS-V-B",
+  "semester": 5
+}
+
+### 404: not found
+GET {{base}}/api/teachers/999

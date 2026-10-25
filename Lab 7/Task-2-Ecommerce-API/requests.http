@@ -1,0 +1,198 @@
+### TechNest Store API (persistent, SQLite)
+### Start the server first: npm start
+### Use VS Code "REST Client" (click "Send Request"), or copy into Postman / Thunder Client.
+### Run "login" first: its token is reused automatically by the requests below.
+
+@base = http://localhost:4000
+
+### API info and endpoint list
+GET {{base}}/
+
+################################ AUTH ################################
+
+### Sign up
+POST {{base}}/api/auth/signup
+Content-Type: application/json
+
+{
+  "name": "Hamza Tariq",
+  "email": "hamza@test.pk",
+  "password": "secret123"
+}
+
+### Log in as a customer (seeded account)
+# @name login
+POST {{base}}/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "shahrukh@technest.pk",
+  "password": "password123"
+}
+
+### Log in as admin (needed to add / edit / delete products)
+# @name admin
+POST {{base}}/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "admin@technest.pk",
+  "password": "admin123"
+}
+
+### Who am I
+GET {{base}}/api/auth/me
+Authorization: Bearer {{login.response.body.token}}
+
+############################## PRODUCTS ##############################
+
+### List products (q, category, minPrice, maxPrice, inStock, sort, page, limit)
+GET {{base}}/api/products?category=Audio&sort=price-asc
+
+### Search
+GET {{base}}/api/products?q=keyboard
+
+### Categories
+GET {{base}}/api/products/categories
+
+### One product (with average rating)
+GET {{base}}/api/products/1
+
+### Add product (admin)
+POST {{base}}/api/products
+Content-Type: application/json
+Authorization: Bearer {{admin.response.body.token}}
+
+{
+  "name": "Webcam 1080p",
+  "category": "Cameras",
+  "description": "Full HD webcam with a built-in microphone.",
+  "price": 6999,
+  "stock": 15,
+  "icon": "bi-webcam"
+}
+
+### Update product (admin)
+PUT {{base}}/api/products/13
+Content-Type: application/json
+Authorization: Bearer {{admin.response.body.token}}
+
+{
+  "price": 5999,
+  "badge": "Sale"
+}
+
+### Delete product (admin)
+DELETE {{base}}/api/products/13
+Authorization: Bearer {{admin.response.body.token}}
+
+############################## REVIEWS ###############################
+
+### Reviews of a product
+GET {{base}}/api/products/3/reviews
+
+### Add a review (logged in)
+POST {{base}}/api/products/3/reviews
+Content-Type: application/json
+Authorization: Bearer {{login.response.body.token}}
+
+{
+  "rating": 5,
+  "text": "Typing feels great, perfect for coding."
+}
+
+### Edit my review
+PUT {{base}}/api/reviews/8
+Content-Type: application/json
+Authorization: Bearer {{login.response.body.token}}
+
+{
+  "rating": 4
+}
+
+### Delete my review
+DELETE {{base}}/api/reviews/8
+Authorization: Bearer {{login.response.body.token}}
+
+################################ CART ################################
+
+### Show cart (optional: promo, shipping=standard|express)
+GET {{base}}/api/cart?promo=FSWD10&shipping=standard
+Authorization: Bearer {{login.response.body.token}}
+
+### Add to cart
+POST {{base}}/api/cart/items
+Content-Type: application/json
+Authorization: Bearer {{login.response.body.token}}
+
+{
+  "productId": 1,
+  "qty": 2
+}
+
+### Add another product
+POST {{base}}/api/cart/items
+Content-Type: application/json
+Authorization: Bearer {{login.response.body.token}}
+
+{
+  "productId": 8
+}
+
+### Change quantity
+PUT {{base}}/api/cart/items/1
+Content-Type: application/json
+Authorization: Bearer {{login.response.body.token}}
+
+{
+  "qty": 1
+}
+
+### Remove one item
+DELETE {{base}}/api/cart/items/8
+Authorization: Bearer {{login.response.body.token}}
+
+### Empty the cart
+DELETE {{base}}/api/cart
+Authorization: Bearer {{login.response.body.token}}
+
+########################## CHECKOUT / ORDERS #########################
+
+### Checkout (turns the cart into an order)
+# paymentMethod: cod | card   shippingMethod: standard | express
+# @name checkout
+POST {{base}}/api/orders
+Content-Type: application/json
+Authorization: Bearer {{login.response.body.token}}
+
+{
+  "name": "Shahrukh Kaleem",
+  "phone": "0312-3456789",
+  "address": "House 12, Street 4, G-9/1",
+  "city": "Islamabad",
+  "postal": "44000",
+  "shippingMethod": "standard",
+  "paymentMethod": "cod",
+  "promoCode": "FSWD10"
+}
+
+### My orders
+GET {{base}}/api/orders
+Authorization: Bearer {{login.response.body.token}}
+
+### One order
+GET {{base}}/api/orders/{{checkout.response.body.data.id}}
+Authorization: Bearer {{login.response.body.token}}
+
+### Cancel order (only while pending; stock is returned)
+POST {{base}}/api/orders/{{checkout.response.body.data.id}}/cancel
+Authorization: Bearer {{login.response.body.token}}
+
+### Update order status (admin): pending | processing | shipped | delivered
+PUT {{base}}/api/orders/{{checkout.response.body.data.id}}/status
+Content-Type: application/json
+Authorization: Bearer {{admin.response.body.token}}
+
+{
+  "status": "shipped"
+}

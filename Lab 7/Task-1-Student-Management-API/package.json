@@ -1,0 +1,20 @@
+{
+  "name": "student-management-api",
+  "version": "1.0.0",
+  "description": "Lab 7 Task 1: Student Management System (in-memory REST API)",
+  "main": "server.js",
+  "directories": {
+    "test": "test"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "test": "node --test"
+  },
+  "author": "Shahrukh Kaleem",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "express": "^5.3.0"
+  }
+}
