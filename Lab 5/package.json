@@ -1,0 +1,19 @@
+{
+  "name": "campusflow-lab5",
+  "version": "1.0.0",
+  "description": "Lab 5: CampusFlow core JavaScript (Node.js, ES modules, no external packages)",
+  "type": "module",
+  "scripts": {
+    "task1": "node task1-admission/demo.js",
+    "task2": "node task2-performance/demo.js",
+    "task3": "node task3-profile-update/demo.js",
+    "task4": "node task4-user-hierarchy/demo.js",
+    "task5": "node task5-transcripts/main.js",
+    "task6": "node task6-callbacks/demo.js",
+    "task7": "node task7-promises/demo.js",
+    "task8": "node task8-async-await/demo.js",
+    "test": "node --test"
+  },
+  "author": "Shahrukh Kaleem",
+  "license": "ISC"
+}
