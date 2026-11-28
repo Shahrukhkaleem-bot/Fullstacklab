@@ -1,0 +1,14 @@
+{
+  "edition": 3,
+  "from": 0,
+  "to": 1000000000,
+  "tracks": ["Voice", "Sound", "Empty"],
+  "records": [
+    {"key":"A","rev":1,"published":1,"action":"SHOW","track":"Voice","start":10,"end":20,"priority":0,"text":"Bell"},
+    {"key":"B","rev":1,"published":2,"action":"SHOW","track":"Sound","start":500000000,"end":500000002,"priority":0,"text":"Wind"},
+    {"key":"C","rev":1,"published":3,"action":"SHOW","track":"Voice","start":999999990,"end":1000000002,"priority":1,"text":"Closing"},
+    {"key":"D","rev":1,"published":1,"action":"SHOW","track":"Voice","start":0,"end":1000000000,"priority":5,"text":"Withdrawn"},
+    {"key":"D","rev":2,"published":3,"action":"DROP"},
+    {"key":"A","rev":2,"published":4,"action":"DROP"}
+  ]
+}

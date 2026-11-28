@@ -1,0 +1,15 @@
+{
+  "edition": 3,
+  "tracks": ["Voice", "Sound"],
+  "from": 10,
+  "to": 18,
+  "records": [
+    {"key":"B","rev":2,"published":4,"action":"DROP"},
+    {"key":"C","rev":2,"published":3,"action":"SHOW","track":"Voice","start":10,"end":18,"priority":9,"text":"Old translation"},
+    {"key":"A","rev":1,"published":1,"action":"SHOW","track":"Voice","start":11,"end":13,"priority":1,"text":"Bell"},
+    {"key":"D","rev":1,"published":5,"action":"SHOW","track":"Sound","start":10,"end":18,"priority":5,"text":"Later"},
+    {"key":"C","rev":3,"published":2,"action":"SHOW","track":"Sound","start":12,"end":16,"priority":1,"text":"Rain"},
+    {"key":"A","rev":2,"published":3,"action":"SHOW","track":"Sound","start":15,"end":17,"priority":2,"text":"Chime"},
+    {"key":"B","rev":1,"published":1,"action":"SHOW","track":"Voice","start":13,"end":15,"priority":1,"text":"Bell"}
+  ]
+}

@@ -1,0 +1,173 @@
+{
+  "browser": "158.0.8127.37",
+  "fixture": "fixtures/occupied.json",
+  "edition": 8,
+  "window": [
+    4,
+    40
+  ],
+  "javaScriptEnabled": false,
+  "network": "offline",
+  "htmlSha256": "1bf55c8c6536cfac53b5c261afa6e7adebb6d13155913b3f27923bcb76b30e05",
+  "viewports": [
+    {
+      "width": 375,
+      "height": 900,
+      "firstRowCount": 1,
+      "overflow": {
+        "page": false,
+        "elements": 0
+      },
+      "layout": [
+        {
+          "name": "Narration",
+          "x": 6,
+          "y": 499.109375,
+          "width": 363
+        },
+        {
+          "name": "Translation",
+          "x": 6,
+          "y": 834.828125,
+          "width": 363
+        },
+        {
+          "name": "Atmosphere",
+          "x": 6,
+          "y": 1106.578125,
+          "width": 363
+        },
+        {
+          "name": "Witness",
+          "x": 6,
+          "y": 1442.296875,
+          "width": 363
+        },
+        {
+          "name": "Archive notes",
+          "x": 6,
+          "y": 1738.84375,
+          "width": 363
+        }
+      ]
+    },
+    {
+      "width": 768,
+      "height": 900,
+      "firstRowCount": 2,
+      "overflow": {
+        "page": false,
+        "elements": 0
+      },
+      "layout": [
+        {
+          "name": "Narration",
+          "x": 16.875,
+          "y": 433.546875,
+          "width": 367.125
+        },
+        {
+          "name": "Translation",
+          "x": 384,
+          "y": 433.546875,
+          "width": 367.125
+        },
+        {
+          "name": "Atmosphere",
+          "x": 16.875,
+          "y": 769.265625,
+          "width": 367.125
+        },
+        {
+          "name": "Witness",
+          "x": 384,
+          "y": 769.265625,
+          "width": 367.125
+        },
+        {
+          "name": "Archive notes",
+          "x": 16.875,
+          "y": 1104.984375,
+          "width": 367.125
+        }
+      ]
+    },
+    {
+      "width": 1200,
+      "height": 900,
+      "firstRowCount": 3,
+      "overflow": {
+        "page": false,
+        "elements": 0
+      },
+      "layout": [
+        {
+          "name": "Narration",
+          "x": 32,
+          "y": 482.71875,
+          "width": 378.65625
+        },
+        {
+          "name": "Translation",
+          "x": 410.65625,
+          "y": 482.71875,
+          "width": 378.65625
+        },
+        {
+          "name": "Atmosphere",
+          "x": 789.3125,
+          "y": 482.71875,
+          "width": 378.65625
+        },
+        {
+          "name": "Witness",
+          "x": 32,
+          "y": 818.4375,
+          "width": 378.65625
+        },
+        {
+          "name": "Archive notes",
+          "x": 410.65625,
+          "y": 818.4375,
+          "width": 378.65625
+        }
+      ]
+    }
+  ],
+  "keyboard": {
+    "sequence": "Tab -> Edition; Tab -> Reading sheet; Enter -> #sheet. Reload; Tab; Enter -> #edition.",
+    "firstFocus": {
+      "outline": "solid",
+      "outlineWidth": "3px"
+    },
+    "fragmentTargetsFocused": [
+      "sheet",
+      "edition"
+    ],
+    "result": "pass"
+  },
+  "print": {
+    "mode": "Chromium print media and A4 PDF, backgrounds disabled",
+    "elements": [
+      {
+        "name": "edition",
+        "color": "rgb(0, 0, 0)",
+        "display": "block",
+        "overflow": false
+      },
+      {
+        "name": "sheet",
+        "color": "rgb(0, 0, 0)",
+        "display": "block",
+        "overflow": false
+      },
+      {
+        "name": "sheet text",
+        "color": "rgb(0, 0, 0)",
+        "display": "block",
+        "overflow": false
+      }
+    ],
+    "result": "pass"
+  }
+}

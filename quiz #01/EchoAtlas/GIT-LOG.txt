@@ -1,0 +1,8 @@
+09b0edb chore: record supplied Echo Atlas starter
+d376af5 fix: preserve edition revisions and compose the joint guide timeline
+8b6ea34 test: verify hand traces and 250 independent seeded archives
+65ca80b feat: finish responsive offline gallery and accessible reading sheet
+6d864fd docs: record verification evidence and reproducible submission instructions
+50ee029 docs: include concise implementation commit history
+9ae521a docs: confirm clean submission rebuild and completed checks
+4f39873 docs: add PDF technical report with completed exhibit appendix

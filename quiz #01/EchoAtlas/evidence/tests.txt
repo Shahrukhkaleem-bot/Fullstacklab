@@ -1,0 +1,144 @@
+
+> echo-atlas@1.0.0 test
+> node --test test/*.test.js
+
+TAP version 13
+# Subtest: greatest eligible revision wins even when a lower revision arrives later
+ok 1 - greatest eligible revision wins even when a lower revision arrives later
+  ---
+  duration_ms: 14.4913
+  ...
+# Subtest: a revision replaces the global key including its track and interval
+ok 2 - a revision replaces the global key including its track and interval
+  ---
+  duration_ms: 1.287
+  ...
+# Subtest: DROP removes a key, a later SHOW restores it, and earlier editions stay intact
+ok 3 - DROP removes a key, a later SHOW restores it, and earlier editions stay intact
+  ---
+  duration_ms: 2.9024
+  ...
+# Subtest: half-open intervals exclude ending cues and clip outside boundaries
+ok 4 - half-open intervals exclude ending cues and clip outside boundaries
+  ---
+  duration_ms: 1.9421
+  ...
+# Subtest: ties use publication rather than revision, then raw ASCII key order
+ok 5 - ties use publication rather than revision, then raw ASCII key order
+  ---
+  duration_ms: 2.8011
+  ...
+# Subtest: priority beats publication and hidden cue boundaries do not split the winner
+ok 6 - priority beats publication and hidden cue boundaries do not split the winner
+  ---
+  duration_ms: 0.9195
+  ...
+# Subtest: distinct keys retain their boundary while the guide merges equal readings
+ok 7 - distinct keys retain their boundary while the guide merges equal readings
+  ---
+  duration_ms: 2.4624
+  ...
+# Subtest: joint guide omits gaps, keeps declared order, and covers leading/trailing silence
+ok 8 - joint guide omits gaps, keeps declared order, and covers leading/trailing silence
+  ---
+  duration_ms: 0.997
+  ...
+# Subtest: the same words on a different track are a different guide reading
+ok 9 - the same words on a different track are a different guide reading
+  ---
+  duration_ms: 2.1077
+  ...
+# Subtest: a completely silent edition has one line and a final newline
+ok 10 - a completely silent edition has one line and a final newline
+  ---
+  duration_ms: 2.007
+  ...
+# Subtest: composition and transcription preserve deeply frozen caller inputs
+ok 11 - composition and transcription preserve deeply frozen caller inputs
+  ---
+  duration_ms: 7.6685
+  ...
+# Subtest: a billion-tick sparse archive finishes with bounded memory in a separate process
+ok 12 - a billion-tick sparse archive finishes with bounded memory in a separate process
+  ---
+  duration_ms: 250.1238
+  ...
+# Sparse window: 1000000000 ticks, 6 records, 2.353 ms; 64 MiB heap cap.
+# Subtest: an empty register still has a track
+ok 13 - an empty register still has a track
+  ---
+  duration_ms: 5.987
+  ...
+# Subtest: one full-window cue is readable
+ok 14 - one full-window cue is readable
+  ---
+  duration_ms: 1.0535
+  ...
+# Subtest: gallery exposes half-open ranges, distinct keys, exact literal captions and gaps
+ok 15 - gallery exposes half-open ranges, distinct keys, exact literal captions and gaps
+  ---
+  duration_ms: 2.9061
+  ...
+# Subtest: offline page has ordered responsive columns and focusable fragment targets
+ok 16 - offline page has ordered responsive columns and focusable fragment targets
+  ---
+  duration_ms: 3.9869
+  ...
+# Subtest: CSS preserves caption spacing, wraps unbroken words, shows focus and supports print
+ok 17 - CSS preserves caption spacing, wraps unbroken words, shows focus and supports print
+  ---
+  duration_ms: 12.3633
+  ...
+# Subtest: alternate-fixture build writes an exact matching sheet and local assets
+ok 18 - alternate-fixture build writes an exact matching sheet and local assets
+  ---
+  duration_ms: 280.7766
+  ...
+# Subtest: hand-derived cutoff 1: full tracks and exact sheet
+ok 19 - hand-derived cutoff 1: full tracks and exact sheet
+  ---
+  duration_ms: 7.7417
+  ...
+# Subtest: hand-derived cutoff 3: full tracks and exact sheet
+ok 20 - hand-derived cutoff 3: full tracks and exact sheet
+  ---
+  duration_ms: 0.7954
+  ...
+# Subtest: hand-derived cutoff 4: full tracks and exact sheet
+ok 21 - hand-derived cutoff 4: full tracks and exact sheet
+  ---
+  duration_ms: 0.3744
+  ...
+# Subtest: independent tick checker compares full tracks and sheet for 250 seeded archives
+ok 22 - independent tick checker compares full tracks and sheet for 250 seeded archives
+  ---
+  duration_ms: 113.737
+  ...
+# base seed=241828; generated archives=250
+# Subtest: reordering records and appending one exact duplicate preserve tracks and sheet
+ok 23 - reordering records and appending one exact duplicate preserve tracks and sheet
+  ---
+  duration_ms: 38.9174
+  ...
+# base seed=241828; generated archives=250
+# Subtest: splitting a window and normalizing both outputs reproduces the uncut edition
+ok 24 - splitting a window and normalizing both outputs reproduces the uncut edition
+  ---
+  duration_ms: 45.3032
+  ...
+# base seed=241828; generated archives=250
+# nonempty split cases=242
+# Subtest: tick checker refuses windows longer than its explicitly bounded reference domain
+ok 25 - tick checker refuses windows longer than its explicitly bounded reference domain
+  ---
+  duration_ms: 2.5688
+  ...
+1..25
+# tests 25
+# suites 0
+# pass 25
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 733.5843

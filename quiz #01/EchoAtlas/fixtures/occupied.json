@@ -1,0 +1,17 @@
+{
+  "edition": 8,
+  "tracks": ["Narration", "Translation", "Atmosphere", "Witness", "Archive notes"],
+  "from": 4,
+  "to": 40,
+  "records": [
+    {"key":"N1","rev":1,"published":1,"action":"SHOW","track":"Narration","start":4,"end":40,"priority":0,"text":"The last train left before dusk."},
+    {"key":"N2","rev":1,"published":2,"action":"SHOW","track":"Narration","start":12,"end":24,"priority":1,"text":"We waited by the clock."},
+    {"key":"N2","rev":2,"published":9,"action":"SHOW","track":"Narration","start":12,"end":24,"priority":1,"text":"We stood by the clock."},
+    {"key":"T1","rev":1,"published":1,"action":"SHOW","track":"Translation","start":8,"end":32,"priority":0,"text":"Outside, the platform was quiet."},
+    {"key":"M1","rev":1,"published":2,"action":"SHOW","track":"Atmosphere","start":4,"end":16,"priority":0,"text":"Station bell"},
+    {"key":"M2","rev":1,"published":2,"action":"SHOW","track":"Atmosphere","start":16,"end":28,"priority":0,"text":"Station bell"},
+    {"key":"M3","rev":1,"published":3,"action":"SHOW","track":"Atmosphere","start":28,"end":40,"priority":0,"text":"Footsteps fade into the hall."},
+    {"key":"W1","rev":1,"published":4,"action":"SHOW","track":"Witness","start":8,"end":32,"priority":0,"text":"She pointed to the sign: <Exit> & whispered, \"Wait.\""},
+    {"key":"R1","rev":1,"published":4,"action":"SHOW","track":"Archive notes","start":4,"end":40,"priority":0,"text":"PlatformRecordingArchiveCatalogueReferenceABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789"}
+  ]
+}

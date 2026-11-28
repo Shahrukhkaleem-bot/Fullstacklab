@@ -1,0 +1,45 @@
+[
+  {
+    "edition": 1,
+    "tracks": [
+      {"name":"Voice","spans":[
+        {"start":10,"end":11,"key":null,"text":null},
+        {"start":11,"end":13,"key":"A","text":"Bell"},
+        {"start":13,"end":15,"key":"B","text":"Bell"},
+        {"start":15,"end":18,"key":null,"text":null}
+      ]},
+      {"name":"Sound","spans":[{"start":10,"end":18,"key":null,"text":null}]}
+    ],
+    "sheet": "[10,11) SILENCE\n[11,15) Voice=Bell\n[15,18) SILENCE\n"
+  },
+  {
+    "edition": 3,
+    "tracks": [
+      {"name":"Voice","spans":[
+        {"start":10,"end":13,"key":null,"text":null},
+        {"start":13,"end":15,"key":"B","text":"Bell"},
+        {"start":15,"end":18,"key":null,"text":null}
+      ]},
+      {"name":"Sound","spans":[
+        {"start":10,"end":12,"key":null,"text":null},
+        {"start":12,"end":15,"key":"C","text":"Rain"},
+        {"start":15,"end":17,"key":"A","text":"Chime"},
+        {"start":17,"end":18,"key":null,"text":null}
+      ]}
+    ],
+    "sheet": "[10,12) SILENCE\n[12,13) Sound=Rain\n[13,15) Voice=Bell | Sound=Rain\n[15,17) Sound=Chime\n[17,18) SILENCE\n"
+  },
+  {
+    "edition": 4,
+    "tracks": [
+      {"name":"Voice","spans":[{"start":10,"end":18,"key":null,"text":null}]},
+      {"name":"Sound","spans":[
+        {"start":10,"end":12,"key":null,"text":null},
+        {"start":12,"end":15,"key":"C","text":"Rain"},
+        {"start":15,"end":17,"key":"A","text":"Chime"},
+        {"start":17,"end":18,"key":null,"text":null}
+      ]}
+    ],
+    "sheet": "[10,12) SILENCE\n[12,15) Sound=Rain\n[15,17) Sound=Chime\n[17,18) SILENCE\n"
+  }
+]

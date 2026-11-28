@@ -1,0 +1,102 @@
+Instructions:
+1. Complete the quiz individually. Internet resources and AI assistants are permitted.
+2. Submit your working exhibit, executable checks and technical notes in one ZIP file.
+3. Rename the ZIP file with your roll number.
+ECHO ATLAS: The Listening Room at Closing Time
+At 17:00 a museum curator signs off the captions for an oral-history exhibit. At 17:10 a translator moves a line to
+another track. A visitor opening the earlier edition must still see exactly what the curator approved, even if the
+museum has since withdrawn that line.
+You inherit the public listening page for Echo Atlas. A visitor follows narration, translation and recorded sounds on
+separate tracks while a guide reads from a single sheet. Both use the same archive. Your responsibility is to make
+the page a faithful, readable account of what is visible at each moment.
+The Delivered System
+The starter builds a single HTML page from a local archive. It includes an edition composer, a Bootstrap grid, two
+opening tests and an unfinished reading sheet. Run the commands in README.md. You may use Node.js to
+prepare the page; the visitor must be able to open the finished exhibit offline with browser scripting disabled.
+Two clocks appear in the data. The edition is a publication cutoff. The playback window [from, to) is a range of
+integer ticks within the recording. A cue can be published today and describe the first seconds of an interview
+recorded years ago. Every time in a visible range includes its start and excludes its end.
+Edition 3; playback window [10, 16); track Voice
+A: rev 1, published 2, SHOW [11, 14), priority 0, "Bell"
+Public track: [10,11) Gap | [11,14) A Bell | [14,16) Gap
+The Archive Register
+Every input is valid. Track names are unique and listed in exhibition order. Cue keys are global identifiers made of
+uppercase ASCII letters and digits. Each key has distinct positive revision numbers. Publication numbers, priorities
+and playback ticks are non-negative integers. A SHOW has one declared track, a positive-length interval and
+nonempty text. A DROP contains only key, rev, published and action.
+The Curator’s Edition Rules
+At edition E, consider only records with published at most E. For each key, take the greatest rev among those
+records. A DROP removes that key from the edition. A SHOW replaces its entire earlier description, including track
+and interval. A higher revision may arrive before a lower revision. Rows have no prescribed file order. Repeated
+copies of an identical record represent one record.
+For each track and tick inside the window, consider the selected SHOW records covering that tick. The highest
+priority wins. For equal priority, the most recently published record wins. If both values tie, the smaller cue key in
+ASCII lexicographic order wins. When no cue covers the tick, show Gap. Every declared track appears, even if its
+entire window is a gap.
+Divide each track into maximal uninterrupted spans with the same winning key, or one uninterrupted gap. Return
+tracks in declared order, then spans in increasing playback order. The installed interface is compose(archive),
+returning an array of {name, spans}; each span has start, end, key and text. Use null for both key and text in a gap.
+Preserve the input object for other readers.
+Requests from the Exhibition Team
+• EA-17 — Gallery display
+Print the edition, the playback window and each track name. For every span, expose its range as [start, end),
+its key and its exact caption, or the word Gap. A visitor must be able to distinguish two speakers with
+identical words. A caption is literal text, including punctuation and characters such as < and &. Preserve
+those characters on screen.
+• EA-23 — Visitor access
+At 375 CSS pixels, place each track on its own row. At 768 pixels show two tracks per row; at 1200 pixels
+show three. Maintain the declared reading order at all widths. A long unbroken caption must wrap within its
+column. Give the edition and reading sheet separate keyboard-reachable fragment links and visible focus.
+Both sections must remain legible in monochrome print.
+• EA-31 — Guide’s reading sheet
+Complete the single unfinished feature, transcript(tracks). Form a joint timeline across all tracks. On each
+interval its reading is the ordered list of audible captions, identified by track name and text. Omit silent
+tracks. Join neighbouring intervals when their entire readings match, even if source keys differ. Keep an
+all-silent interval as SILENCE. Cover the entire playback window exactly once.
+For each joint interval, write one line as shown below. Separate entries using space, vertical bar, space. The archive
+guarantees that names and text contain no vertical bars, newlines or equals signs. Use decimal endpoints, one space
+after the closing parenthesis and one final newline after the last line. The page and dist/reading.txt must contain the
+same sheet text.
+[10,11) SILENCE
+[11,14) Voice=Bell
+[14,16) SILENCE
+What You Are Expected to Deliver
+Submit the completed exhibit and its source, your fixtures, executable tests, three viewport captures and
+NOTES.md. Include a short Git commit log and the exact commands needed to reproduce the exhibit. The supplied
+fixture is an opening example. The marker will use other tracks, publication histories and playback windows.
+Construct one small archive with at least two tracks and three publication cutoffs. For each cutoff, hand-derive a
+compact table of playback intervals, winning keys and guide lines before executing your program. At one cutoff
+include a span boundary that matters to a visitor inspecting cue keys but disappears from the guide’s sheet. Explain
+why both presentations are correct.
+Build an independent tick-by-tick checker for small windows of at most 40 ticks. Use it in executable tests against at
+least 100 reproducible, generated archives. Compare complete tracks and sheet text. Your checker must derive
+expectations directly from the raw input; calling the submitted composer or transcript to calculate expectations
+earns no credit for independence. Print the seed and failing archive on disagreement.
+In your test suite also show that reordering records or appending an exact duplicate preserves the result, and that
+cutting a playback window in two and joining its normalized outputs reproduces the uncut edition. Run one sparse
+archive whose window contains a billion ticks but no more than 100 records. The submitted exhibit must handle that
+archive without iterating over ticks or allocating memory proportional to the window length.
+Use the same occupied edition for all three viewport captures. Include enough tracks to demonstrate wrapping and a
+long unbroken caption. Record one keyboard check and one print-preview check. In NOTES.md explain one
+suggestion you tested, what evidence you used and whether you kept it. A short worked counterexample is
+sufficient.
+Marking Philosophy
+All 100 marks assess CLO-1 (GA-4). The largest share rewards the accuracy of the edition visitors see. Each result
+must remain explainable when the marker changes the archive.
+Dimension What I Look For Weight
+Edition correctness The existing exhibit reproduces the approved edition, provenance,
+precedence and gaps on unseen archives.
+55%
+Responsive interface The exhibit preserves meaning, reading order and access across phone,
+tablet, wide screen and print.
+20%
+Analytical depth Independent expectations, reproducible evidence, hand traces and a
+justified approach to sparse playback windows.
+15%
+Completion The guide’s sheet follows the cross-track contract and agrees with its
+offline text export.
+10%
+Technical Context and Constraints
+Use the supplied Node.js setup, ES modules, HTML5, CSS and local Bootstrap grid. No DOM programming,
+database or API is required. Assume at least one track and a nonempty window. The build accepts an alternate
+fixture path. Exclude generated builds and installed dependencies from the submission.
