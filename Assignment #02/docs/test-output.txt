@@ -1,0 +1,120 @@
+
+> fixflow-assignment-02@1.0.0 test
+> node -r ts-node/register --test --test-concurrency=1 test/*.test.ts
+
+TAP version 13
+# Subtest: FixFlow executable HTTP acceptance scenarios
+    # Subtest: 01 registration and login reject duplicate email, incorrect password, and role escalation
+    ok 1 - 01 registration and login reject duplicate email, incorrect password, and role escalation
+      ---
+      duration_ms: 6415.9347
+      ...
+    # Subtest: 02 JWT, role guards, and ownership reject unauthorized access without revealing state
+    ok 2 - 02 JWT, role guards, and ownership reject unauthorized access without revealing state
+      ---
+      duration_ms: 3849.8416
+      ...
+    # Subtest: 03 complete OPEN to CLOSED workflow records audit history, feedback, and role dashboards
+    ok 3 - 03 complete OPEN to CLOSED workflow records audit history, feedback, and role dashboards
+      ---
+      duration_ms: 3778.1079
+      ...
+    # Subtest: 04 DTOs reject short text, nulls, prohibited fields, malformed IDs, enums, and pagination
+    ok 4 - 04 DTOs reject short text, nulls, prohibited fields, malformed IDs, enums, and pagination
+      ---
+      duration_ms: 4460.2061
+      ...
+    # Subtest: 05 requester and technician capacities reject excess work and unsupported assignments
+    ok 5 - 05 requester and technician capacities reject excess work and unsupported assignments
+      ---
+      duration_ms: 3864.1267
+      ...
+    # Subtest: 06 invalid transitions, unassigned actors, and post-assignment edits leave records unchanged
+    ok 6 - 06 invalid transitions, unassigned actors, and post-assignment edits leave records unchanged
+      ---
+      duration_ms: 3970.37
+      ...
+    # Subtest: 07 reopening retains history, clears assignment, and enforces the owner active limit
+    ok 7 - 07 reopening retains history, clears assignment, and enforces the owner active limit
+      ---
+      duration_ms: 3887.3137
+      ...
+    # Subtest: 08 feedback rejects early and duplicate submissions and credits the final successful technician
+    ok 8 - 08 feedback rejects early and duplicate submissions and credits the final successful technician
+      ---
+      duration_ms: 3974.3878
+      ...
+    # Subtest: 09 discovery combines filters, scoped totals, stable pagination, category deactivation, and seed reset
+    ok 9 - 09 discovery combines filters, scoped totals, stable pagination, category deactivation, and seed reset
+      ---
+      duration_ms: 4928.3487
+      ...
+    # Subtest: 10 request IDs, single success envelopes, and lifecycle logs cover success, 401, and 400
+    ok 10 - 10 request IDs, single success envelopes, and lifecycle logs cover success, 401, and 400
+      ---
+      duration_ms: 3830.3029
+      ...
+    # HTTP 201: {"requestId":"8ad3b8dc-9d16-4ad4-a0bd-f7914795d7f3","stages":["middleware","auth-guard","roles-guard","interceptor:enter","pipe:enter","pipe:return","controller","service","interceptor:return"],"finish":{"event":"http","requestId":"8ad3b8dc-9d16-4ad4-a0bd-f7914795d7f3","method":"POST","path":"/api/requests","statusCode":201,"durationMs":4.92}}
+    # HTTP 401: {"requestId":"4d527dec-abe5-451c-b289-799a7c21c167","stages":["middleware","auth-guard"],"finish":{"event":"http","requestId":"4d527dec-abe5-451c-b289-799a7c21c167","method":"POST","path":"/api/requests","statusCode":401,"durationMs":1.32}}
+    # HTTP 400: {"requestId":"2019c83b-fef9-4ea5-9b29-848941cc1f6e","stages":["middleware","auth-guard","roles-guard","interceptor:enter","pipe:enter","pipe:error","interceptor:error"],"finish":{"event":"http","requestId":"2019c83b-fef9-4ea5-9b29-848941cc1f6e","method":"POST","path":"/api/requests","statusCode":400,"durationMs":4.42}}
+    # Subtest: 11 competing HTTP creations and assignments preserve capacities and add no failed history
+    ok 11 - 11 competing HTTP creations and assignments preserve capacities and add no failed history
+      ---
+      duration_ms: 3843.1063
+      ...
+    1..11
+ok 1 - FixFlow executable HTTP acceptance scenarios
+  ---
+  duration_ms: 47066.5819
+  type: 'suite'
+  ...
+# Subtest: a token from a previous in-memory server cannot authenticate as a new account reusing its numeric ID
+ok 2 - a token from a previous in-memory server cannot authenticate as a new account reusing its numeric ID
+  ---
+  duration_ms: 1939.8968
+  ...
+# Subtest: atomic storage rolls back failed changes and isolates escaped read/write references
+ok 3 - atomic storage rolls back failed changes and isolates escaped read/write references
+  ---
+  duration_ms: 13.6053
+  ...
+# STORAGE REPLACEMENT: unchanged UsersService registered/read a user and rejected a duplicate using SmallFakeStore.
+# Subtest: FIXFLOW_STORE replacement runs unchanged UsersService against a second implementation
+ok 4 - FIXFLOW_STORE replacement runs unchanged UsersService against a second implementation
+  ---
+  duration_ms: 967.5773
+  ...
+# Subtest: raw reserved JSON properties cannot evade the registration whitelist during transformation
+ok 5 - raw reserved JSON properties cannot evade the registration whitelist during transformation
+  ---
+  duration_ms: 2.5844
+  ...
+# Subtest: reopening clears assignment and feedback credits the final completing technician
+ok 6 - reopening clears assignment and feedback credits the final completing technician
+  ---
+  duration_ms: 37.9408
+  ...
+# Subtest: authorization precedes state checks and rejected changes preserve the complete stored request
+ok 7 - authorization precedes state checks and rejected changes preserve the complete stored request
+  ---
+  duration_ms: 15.922
+  ...
+# Subtest: active request limits include resolved work and reopening obeys the explicit five-active rule
+ok 8 - active request limits include resolved work and reopening obeys the explicit five-active rule
+  ---
+  duration_ms: 10.3911
+  ...
+# Subtest: scoped filters run before totals and inactive categories preserve existing requests
+ok 9 - scoped filters run before totals and inactive categories preserve existing requests
+  ---
+  duration_ms: 11.505
+  ...
+1..9
+# tests 19
+# suites 1
+# pass 19
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 70868.1662

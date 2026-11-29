@@ -1,0 +1,196 @@
+# Manual HTTP examples. The complete executable collection is npm test.
+# Set values in a private local copy. Never commit passwords or access tokens.
+# Start a fresh demo with npm run seed, then run the login requests.
+# Copy data.accessToken from each login into the matching variable below.
+@baseUrl = http://localhost:3000/api
+@demoPassword = YOUR_LOCAL_DEMO_PASSWORD
+@requesterToken = REQUESTER_ACCESS_TOKEN
+@otherRequesterToken = SECOND_REQUESTER_ACCESS_TOKEN
+@technicianToken = TECHNICIAN_1_ACCESS_TOKEN
+@dispatcherToken = DISPATCHER_ACCESS_TOKEN
+# After creating a request, set requestId to data.id from that response.
+@requestId = 1
+
+### Register a requester: 201; response excludes password/passwordHash.
+POST {{baseUrl}}/auth/register
+Content-Type: application/json
+
+{"fullName":"Manual Demo User","email":"manual@example.test","password":"REPLACE_WITH_LOCAL_PASSWORD_1"}
+
+### Repeat registration: 409. Supplying role or id instead: 400.
+POST {{baseUrl}}/auth/register
+Content-Type: application/json
+
+{"fullName":"Manual Demo User","email":"MANUAL@example.test","password":"REPLACE_WITH_LOCAL_PASSWORD_1"}
+
+### Requester login: 200; data.accessToken is a JWT.
+POST {{baseUrl}}/auth/login
+Content-Type: application/json
+
+{"email":"requester1@fixflow.test","password":"{{demoPassword}}"}
+
+### Second requester login: 200.
+POST {{baseUrl}}/auth/login
+Content-Type: application/json
+
+{"email":"requester2@fixflow.test","password":"{{demoPassword}}"}
+
+### Technician 1 login: 200; supports categories 1 and 3.
+POST {{baseUrl}}/auth/login
+Content-Type: application/json
+
+{"email":"technician1@fixflow.test","password":"{{demoPassword}}"}
+
+### Dispatcher login: 200.
+POST {{baseUrl}}/auth/login
+Content-Type: application/json
+
+{"email":"dispatcher@fixflow.test","password":"{{demoPassword}}"}
+
+### Active categories: 200.
+GET {{baseUrl}}/categories
+Authorization: Bearer {{requesterToken}}
+
+### Create category: 201; repeating its normalized name: 409.
+POST {{baseUrl}}/categories
+Authorization: Bearer {{dispatcherToken}}
+Content-Type: application/json
+
+{"name":"Safety Equipment","description":"Maintenance of campus safety equipment","active":true}
+
+### Update/deactivate category 4: 200; historical requests remain available.
+PATCH {{baseUrl}}/categories/4
+Authorization: Bearer {{dispatcherToken}}
+Content-Type: application/json
+
+{"active":false}
+
+### Create request: 201. Copy data.id into requestId above.
+POST {{baseUrl}}/requests
+Authorization: Bearer {{requesterToken}}
+Content-Type: application/json
+
+{"title":"Projector will not turn on","description":"The classroom projector does not power on after checking its socket.","categoryId":1,"building":"Academic Block","room":"A-204","priority":"HIGH"}
+
+### List own requests: 200; inspect data.items and data.pagination.
+GET {{baseUrl}}/requests?search=PROJECTOR&categoryId=1&status=OPEN&priority=HIGH&page=1&limit=10
+Authorization: Bearer {{requesterToken}}
+
+### Request details: 200; assignment and chronological history are included.
+GET {{baseUrl}}/requests/{{requestId}}
+Authorization: Bearer {{requesterToken}}
+
+### Edit while OPEN: 200; no status event is added.
+PATCH {{baseUrl}}/requests/{{requestId}}
+Authorization: Bearer {{requesterToken}}
+Content-Type: application/json
+
+{"title":"Projector intermittently loses power"}
+
+### Another requester's record: 403.
+GET {{baseUrl}}/requests/{{requestId}}
+Authorization: Bearer {{otherRequesterToken}}
+
+### Assign to eligible technician: 200; status ASSIGNED.
+POST {{baseUrl}}/requests/{{requestId}}/assign
+Authorization: Bearer {{dispatcherToken}}
+Content-Type: application/json
+
+{"technicianId":3}
+
+### Assigned request cannot be edited: 409; history unchanged.
+PATCH {{baseUrl}}/requests/{{requestId}}
+Authorization: Bearer {{requesterToken}}
+Content-Type: application/json
+
+{"room":"A-205"}
+
+### Resolve before start: 409; assignment/history unchanged.
+POST {{baseUrl}}/requests/{{requestId}}/resolve
+Authorization: Bearer {{technicianToken}}
+Content-Type: application/json
+
+{"resolutionNote":"Replaced the damaged power cable and verified stable operation."}
+
+### Start: 200; status IN_PROGRESS.
+POST {{baseUrl}}/requests/{{requestId}}/start
+Authorization: Bearer {{technicianToken}}
+Content-Type: application/json
+
+{}
+
+### Resolve: 200; status RESOLVED.
+POST {{baseUrl}}/requests/{{requestId}}/resolve
+Authorization: Bearer {{technicianToken}}
+Content-Type: application/json
+
+{"resolutionNote":"Replaced the damaged power cable and verified stable operation."}
+
+### Close: 200; status CLOSED. Technician cannot perform this action.
+POST {{baseUrl}}/requests/{{requestId}}/close
+Authorization: Bearer {{requesterToken}}
+Content-Type: application/json
+
+{}
+
+### Feedback: 201; repeat: 409.
+POST {{baseUrl}}/requests/{{requestId}}/feedback
+Authorization: Bearer {{requesterToken}}
+Content-Type: application/json
+
+{"rating":5,"comment":"The repair is working correctly."}
+
+### Requester dashboard: 200; own counts by status.
+GET {{baseUrl}}/dashboard
+Authorization: Bearer {{requesterToken}}
+
+### Technician dashboard: 200; assigned counts and workload.
+GET {{baseUrl}}/dashboard
+Authorization: Bearer {{technicianToken}}
+
+### Dispatcher dashboard: 200; counts, workloads, and technician ratings.
+GET {{baseUrl}}/dashboard
+Authorization: Bearer {{dispatcherToken}}
+
+### Alternative path: use a different RESOLVED request before closing it.
+# Expected 200 when RESOLVED and under the active-request limit; otherwise 409.
+POST {{baseUrl}}/requests/{{requestId}}/reopen
+Authorization: Bearer {{requesterToken}}
+Content-Type: application/json
+
+{"reason":"The projector stopped working again during the next lecture."}
+
+### Alternative path: cancel an owned OPEN request; other states: 409.
+POST {{baseUrl}}/requests/{{requestId}}/cancel
+Authorization: Bearer {{requesterToken}}
+Content-Type: application/json
+
+{}
+
+### Missing token: 401; X-Request-Id remains present.
+POST {{baseUrl}}/requests
+Content-Type: application/json
+
+{}
+
+### Invalid DTO: 400; no request/history is created.
+POST {{baseUrl}}/requests
+Authorization: Bearer {{requesterToken}}
+Content-Type: application/json
+
+{"title":"Bad","description":"short","categoryId":1,"building":"A","room":"1","priority":"URGENT","status":"CLOSED"}
+
+### Invalid numeric pagination: 400.
+GET {{baseUrl}}/requests?page=1.5&limit=51
+Authorization: Bearer {{requesterToken}}
+
+### Malformed route ID: 400.
+GET {{baseUrl}}/requests/not-an-id
+Authorization: Bearer {{requesterToken}}
+
+### Cross-role action: 403.
+POST {{baseUrl}}/requests/{{requestId}}/assign
+Authorization: Bearer {{requesterToken}}
+Content-Type: application/json
+
+{"technicianId":3}
