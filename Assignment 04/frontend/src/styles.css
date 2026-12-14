@@ -1,0 +1,16 @@
+:root { --brand: #0f766e; --brand-dark: #115e59; }
+body { background: #f4f6f8; }
+a { color: var(--brand); text-decoration: none; }
+a:hover { text-decoration: underline; }
+.brand-bar { background: var(--brand); }
+.brand-text { color: var(--brand); }
+.btn-brand { --bs-btn-bg: var(--brand); --bs-btn-border-color: var(--brand); --bs-btn-color: #fff;
+  --bs-btn-hover-bg: var(--brand-dark); --bs-btn-hover-border-color: var(--brand-dark); --bs-btn-hover-color: #fff;
+  --bs-btn-active-bg: var(--brand-dark); --bs-btn-active-color: #fff; --bs-btn-disabled-bg: var(--brand); --bs-btn-disabled-color: #fff; }
+.auth-page { min-height: 100vh; display: grid; place-items: center; padding: 1rem; }
+.auth-card { width: 100%; max-width: 420px; }
+.stat-card { color: inherit; border-width: 0 0 0 4px; box-shadow: 0 1px 3px rgba(0, 0, 0, .08); }
+.stat-card:hover { text-decoration: none; transform: translateY(-2px); }
+.narrow { max-width: 720px; margin: 0 auto; }
+.pre-line { white-space: pre-line; overflow-wrap: anywhere; }
+.star { border: 0; background: none; font-size: 1.6rem; color: #f59e0b; padding: 0 .15rem; }

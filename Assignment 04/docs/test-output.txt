@@ -1,0 +1,201 @@
+FixFlow Assignment 4 - test run 2026-12-14 11:12, Node v22.14.0, in-memory storage
+
+> fixflow-assignment-04-backend@1.0.0 typecheck
+> tsc --noEmit
+
+
+> fixflow-assignment-04@1.0.0 test
+> npm --prefix frontend test && npm --prefix backend test
+
+
+> fixflow-assignment-04-frontend@1.0.0 test
+> node --test test/*.test.js
+
+TAP version 13
+# Subtest: each role is offered only the workflow actions the API allows
+ok 1 - each role is offered only the workflow actions the API allows
+  ---
+  duration_ms: 4.0344
+  ...
+# Subtest: form rules match the API limits
+ok 2 - form rules match the API limits
+  ---
+  duration_ms: 0.6494
+  ...
+# Subtest: query strings skip empty filters
+ok 3 - query strings skip empty filters
+  ---
+  duration_ms: 0.3571
+  ...
+1..3
+# tests 3
+# suites 0
+# pass 3
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 132.9062
+
+> fixflow-assignment-04-backend@1.0.0 test
+> node -r ts-node/register --test --test-concurrency=1 test/*.test.ts
+
+TAP version 13
+# Subtest: FixFlow executable HTTP acceptance scenarios
+    # Subtest: 01 registration and login reject duplicate email, incorrect password, and role escalation
+    ok 1 - 01 registration and login reject duplicate email, incorrect password, and role escalation
+      ---
+      duration_ms: 8782.7199
+      ...
+    # Subtest: 02 JWT, role guards, and ownership reject unauthorized access without revealing state
+    ok 2 - 02 JWT, role guards, and ownership reject unauthorized access without revealing state
+      ---
+      duration_ms: 5263.3482
+      ...
+    # Subtest: 03 complete OPEN to CLOSED workflow records audit history, feedback, and role dashboards
+    ok 3 - 03 complete OPEN to CLOSED workflow records audit history, feedback, and role dashboards
+      ---
+      duration_ms: 4832.4063
+      ...
+    # Subtest: 04 DTOs reject short text, nulls, prohibited fields, malformed IDs, enums, and pagination
+    ok 4 - 04 DTOs reject short text, nulls, prohibited fields, malformed IDs, enums, and pagination
+      ---
+      duration_ms: 5871.2124
+      ...
+    # Subtest: 05 requester and technician capacities reject excess work and unsupported assignments
+    ok 5 - 05 requester and technician capacities reject excess work and unsupported assignments
+      ---
+      duration_ms: 5125.2883
+      ...
+    # Subtest: 06 invalid transitions, unassigned actors, and post-assignment edits leave records unchanged
+    ok 6 - 06 invalid transitions, unassigned actors, and post-assignment edits leave records unchanged
+      ---
+      duration_ms: 5324.0858
+      ...
+    # Subtest: 07 reopening retains history, clears assignment, and enforces the owner active limit
+    ok 7 - 07 reopening retains history, clears assignment, and enforces the owner active limit
+      ---
+      duration_ms: 5118.904
+      ...
+    # Subtest: 08 feedback rejects early and duplicate submissions and credits the final successful technician
+    ok 8 - 08 feedback rejects early and duplicate submissions and credits the final successful technician
+      ---
+      duration_ms: 5321.0709
+      ...
+    # Subtest: 09 discovery combines filters, scoped totals, stable pagination, category deactivation, and seed reset
+    ok 9 - 09 discovery combines filters, scoped totals, stable pagination, category deactivation, and seed reset
+      ---
+      duration_ms: 10726.0594
+      ...
+    # Subtest: 10 request IDs, single success envelopes, and lifecycle logs cover success, 401, and 400
+    ok 10 - 10 request IDs, single success envelopes, and lifecycle logs cover success, 401, and 400
+      ---
+      duration_ms: 4912.4095
+      ...
+    # HTTP 201: {"requestId":"b026f087-3685-4ce1-86cf-22aad5889775","stages":["middleware","auth-guard","roles-guard","interceptor:enter","pipe:enter","pipe:return","controller","service","interceptor:return"],"finish":{"event":"http","requestId":"b026f087-3685-4ce1-86cf-22aad5889775","method":"POST","path":"/api/requests","statusCode":201,"durationMs":5.41}}
+    # HTTP 401: {"requestId":"9d8918d6-5207-4c6f-8ad7-04301e7c683c","stages":["middleware","auth-guard"],"finish":{"event":"http","requestId":"9d8918d6-5207-4c6f-8ad7-04301e7c683c","method":"POST","path":"/api/requests","statusCode":401,"durationMs":1.97}}
+    # HTTP 400: {"requestId":"527f8bbe-d4d3-4e25-8063-13520f4082bf","stages":["middleware","auth-guard","roles-guard","interceptor:enter","pipe:enter","pipe:error","interceptor:error"],"finish":{"event":"http","requestId":"527f8bbe-d4d3-4e25-8063-13520f4082bf","method":"POST","path":"/api/requests","statusCode":400,"durationMs":3.91}}
+    # Subtest: 11 competing HTTP creations and assignments preserve capacities and add no failed history
+    ok 11 - 11 competing HTTP creations and assignments preserve capacities and add no failed history
+      ---
+      duration_ms: 5242.0951
+      ...
+    1..11
+ok 1 - FixFlow executable HTTP acceptance scenarios
+  ---
+  duration_ms: 66800.0185
+  type: 'suite'
+  ...
+# Subtest: a valid token cannot authenticate as a different account reusing its numeric ID
+ok 2 - a valid token cannot authenticate as a different account reusing its numeric ID
+  ---
+  duration_ms: 2699.6354
+  ...
+# Subtest: PostgreSQL persistence, rollback, and independent application instances
+ok 3 - PostgreSQL persistence, rollback, and independent application instances # SKIP Set FIXFLOW_TEST_DATABASE_URL and FIXFLOW_ALLOW_TEST_RESET=true to use a disposable database
+  ---
+  duration_ms: 1.7005
+  type: 'suite'
+  ...
+# {"event":"http","requestId":"2d4ceff5-8730-431b-a4b3-79933d8d91a9","method":"POST","path":"/api/auth/login","statusCode":200,"durationMs":831.99}
+# {"event":"http","requestId":"2038fad5-6f15-4419-ba7e-853e08aba849","method":"POST","path":"/api/auth/login","statusCode":200,"durationMs":697.22}
+# {"event":"http","requestId":"bf589d66-ac71-4714-9d33-b9f035c99ac0","method":"POST","path":"/api/auth/login","statusCode":200,"durationMs":689.88}
+# {"event":"http","requestId":"5ccb6f3e-76c6-4a3a-95d4-e22d86f46e77","method":"POST","path":"/api/auth/login","statusCode":200,"durationMs":689.07}
+# {"event":"http","requestId":"961f5ef1-8527-4531-b89d-b5eaead6772d","method":"GET","path":"/api/users/me","statusCode":200,"durationMs":14.34}
+# Subtest: Endpoints used by the React screens
+    # Subtest: returns the signed-in user without secrets
+    ok 1 - returns the signed-in user without secrets
+      ---
+      duration_ms: 25.106
+      ...
+# {"event":"http","requestId":"146940a6-f0a0-4e4f-999f-af17ed720170","method":"GET","path":"/api/users/technicians","statusCode":200,"durationMs":6.28}
+# {"event":"http","requestId":"fb6403ad-a980-4bed-a005-879e0d383832","method":"GET","path":"/api/categories/all","statusCode":200,"durationMs":5.93}
+# {"event":"http","requestId":"1ba1b93d-3340-4004-ad85-624b650a50c8","method":"GET","path":"/api/users/technicians","statusCode":403,"durationMs":4.93}
+# {"event":"http","requestId":"fe258c40-272d-4598-b058-11627046dac5","method":"GET","path":"/api/users/technicians","statusCode":403,"durationMs":5.29}
+# {"event":"http","requestId":"13a51a0f-43ab-4a90-8158-78974cad50fa","method":"GET","path":"/api/categories/all","statusCode":403,"durationMs":4.52}
+# {"event":"http","requestId":"b328cdc3-22ad-4933-87d0-0de9e5490bd9","method":"GET","path":"/api/categories/all","statusCode":403,"durationMs":3.98}
+    # Subtest: limits the technician list and full catalogue to dispatchers
+    ok 2 - limits the technician list and full catalogue to dispatchers
+      ---
+      duration_ms: 58.7011
+      ...
+# {"event":"http","requestId":"228f288a-10b4-4a02-bf76-cd393d6ceeb5","method":"GET","path":"/api/requests/1/context","statusCode":200,"durationMs":6.77}
+# {"event":"http","requestId":"bdf38f1b-91b2-4ab0-aa60-bc5bdc43b268","method":"GET","path":"/api/requests/1/context","statusCode":403,"durationMs":6.26}
+# {"event":"http","requestId":"8ab7908a-633e-4d29-a39c-f207f8e2f1e5","method":"GET","path":"/api/requests/999/context","statusCode":404,"durationMs":5.07}
+    # Subtest: names the people on a request only for those allowed to see it
+    ok 3 - names the people on a request only for those allowed to see it
+      ---
+      duration_ms: 28.3314
+      ...
+    1..3
+ok 4 - Endpoints used by the React screens
+  ---
+  duration_ms: 4061.903
+  type: 'suite'
+  ...
+# Subtest: atomic storage rolls back failed changes and isolates escaped read/write references
+ok 5 - atomic storage rolls back failed changes and isolates escaped read/write references
+  ---
+  duration_ms: 49.8188
+  ...
+# STORAGE REPLACEMENT: unchanged UsersService registered/read a user and rejected a duplicate using SmallFakeStore.
+# Subtest: FIXFLOW_STORE replacement runs unchanged UsersService against a second implementation
+ok 6 - FIXFLOW_STORE replacement runs unchanged UsersService against a second implementation
+  ---
+  duration_ms: 1354.2084
+  ...
+# Subtest: raw reserved JSON properties cannot evade the registration whitelist during transformation
+ok 7 - raw reserved JSON properties cannot evade the registration whitelist during transformation
+  ---
+  duration_ms: 6.8839
+  ...
+# Subtest: reopening clears assignment and feedback credits the final completing technician
+ok 8 - reopening clears assignment and feedback credits the final completing technician
+  ---
+  duration_ms: 39.7847
+  ...
+# Subtest: authorization precedes state checks and rejected changes preserve the complete stored request
+ok 9 - authorization precedes state checks and rejected changes preserve the complete stored request
+  ---
+  duration_ms: 10.6685
+  ...
+# Subtest: active request limits include resolved work and reopening obeys the explicit five-active rule
+ok 10 - active request limits include resolved work and reopening obeys the explicit five-active rule
+  ---
+  duration_ms: 9.8614
+  ...
+# Subtest: scoped filters run before totals and inactive categories preserve existing requests
+ok 11 - scoped filters run before totals and inactive categories preserve existing requests
+  ---
+  duration_ms: 15.7841
+  ...
+1..11
+# tests 22
+# suites 3
+# pass 22
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 125839.5436
+exit code: 0

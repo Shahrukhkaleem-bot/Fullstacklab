@@ -1,0 +1,19 @@
+{
+  "name": "fixflow-assignment-04",
+  "version": "1.0.0",
+  "private": true,
+  "author": "Shahrukh Kaleem",
+  "description": "FixFlow: React frontend with a NestJS backend",
+  "scripts": {
+    "setup": "npm --prefix backend ci && npm --prefix frontend ci",
+    "build": "npm --prefix frontend run build && npm --prefix backend run build",
+    "demo": "npm --prefix frontend run build && npm --prefix backend run demo",
+    "start": "npm --prefix backend start",
+    "dev": "node scripts/dev.cjs",
+    "db:migrate": "npm --prefix backend run db:migrate",
+    "seed": "npm --prefix backend run seed",
+    "test": "npm --prefix frontend test && npm --prefix backend test",
+    "package": "node scripts/package.cjs"
+  },
+  "engines": { "node": ">=22.14.0" }
+}

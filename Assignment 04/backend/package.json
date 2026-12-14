@@ -1,0 +1,43 @@
+{
+  "name": "fixflow-assignment-04-backend",
+  "version": "1.0.0",
+  "private": true,
+  "description": "FixFlow NestJS API for the React frontend",
+  "author": "Shahrukh Kaleem",
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "start": "node --env-file-if-exists=.env dist/main.js",
+    "start:dev": "node --env-file-if-exists=.env -r ts-node/register src/main.ts",
+    "seed": "node --env-file-if-exists=.env -r ts-node/register src/seed.ts",
+    "test": "node -r ts-node/register --test --test-concurrency=1 test/*.test.ts",
+    "typecheck": "tsc --noEmit",
+    "db:migrate": "node --env-file-if-exists=.env -r ts-node/register src/database-cli.ts migrate",
+    "db:check": "node --env-file-if-exists=.env -r ts-node/register src/database-cli.ts check",
+    "db:provision-user": "node --env-file-if-exists=.env -r ts-node/register src/database-cli.ts provision-user",
+    "test:db": "node --env-file-if-exists=.env scripts/test-database.cjs",
+    "demo": "node -r ts-node/register src/demo.ts"
+  },
+  "engines": {
+    "node": ">=22.14.0"
+  },
+  "dependencies": {
+    "@nestjs/common": "^11.1.0",
+    "@nestjs/core": "^11.1.0",
+    "@nestjs/jwt": "^11.0.0",
+    "@nestjs/platform-express": "^11.1.0",
+    "bcryptjs": "^3.0.2",
+    "class-transformer": "^0.5.1",
+    "class-validator": "^0.14.2",
+    "pg": "8.23.1",
+    "reflect-metadata": "^0.2.2",
+    "rxjs": "^7.8.2"
+  },
+  "devDependencies": {
+    "@nestjs/testing": "^11.1.0",
+    "@types/express": "^5.0.1",
+    "@types/node": "^22.14.0",
+    "@types/pg": "8.23.1",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.8.3"
+  }
+}
